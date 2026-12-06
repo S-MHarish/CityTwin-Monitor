@@ -128,31 +128,39 @@
     flood = flood && (flood.data || flood);
     energy = energy && (energy.data || energy);
     if (traffic) {
-      const total = traffic.total_zones ?? traffic.monitored_zones;
-      const high = traffic.high_or_severe_zones ?? traffic.priority_zones;
+      const total = traffic.total_monitored_zones;
+      const high = traffic.high_congestion_zones_count;
+      const average = traffic.average_congestion_score;
       setOverviewCard(
         "overviewTraffic",
-        typeof high === "number" ? high + " Priority Zones" : "Monitoring",
-        typeof total === "number" ? total + " demo zones analyzed" : "Traffic analytics available",
-        traffic.status || "SYNTHETIC"
+        typeof average === "number" ? average.toFixed(1) + " / 100" : "NOT_AVAILABLE",
+        typeof high === "number" && typeof total === "number"
+          ? high + " high/severe across " + total + " demo zones"
+          : "Traffic analytics returned no summary",
+        traffic.data_status || "NOT_AVAILABLE"
       );
     }
     if (flood) {
-      const priority = flood.priority_zones ?? flood.high_risk_zones;
+      const priority = flood.high_indicator_zones_count;
+      const zones = flood.zones_analyzed;
       setOverviewCard(
         "overviewFlood",
-        typeof priority === "number" ? priority + " Priority Zones" : "Modelled",
-        "Risk assessment — not a certified flood warning",
-        flood.status || "MODELLED"
+        typeof priority === "number" ? priority + " Priority Zones" : "NOT_AVAILABLE",
+        typeof zones === "number"
+          ? zones + " modelled zones • not a certified flood warning"
+          : "Modelled risk is not a flood forecast or emergency warning",
+        flood.current_data_availability || "NOT_AVAILABLE"
       );
     }
     if (energy) {
-      const consumption = energy.total_consumption_kwh ?? energy.total_consumption;
+      const consumption = energy.total_energy_consumption_kwh;
       setOverviewCard(
         "overviewEnergy",
-        typeof consumption === "number" ? consumption.toLocaleString() + " kWh" : "Synthetic",
-        "Configured demonstration energy dataset",
-        energy.status || "SYNTHETIC"
+        typeof consumption === "number" ? consumption.toLocaleString() + " kWh" : "NOT_AVAILABLE",
+        typeof energy.peak_demand_kw === "number"
+          ? "Peak " + energy.peak_demand_kw.toLocaleString() + " kW • " + energy.renewable_energy_percentage + "% renewable"
+          : "Energy demand and emissions are demonstration estimates",
+        energy.data_status || "NOT_AVAILABLE"
       );
     }
     if (operations) {
@@ -160,7 +168,9 @@
       setOverviewCard(
         "overviewAgent",
         data.agent_system_status || "AVAILABLE",
-        data.simulation_system_status ? "Simulation: " + data.simulation_system_status : "No execution counter reported",
+        data.agent_failure_count_process
+          ? data.agent_failure_count_process + " execution failure(s) recorded in this process"
+          : "No agent failures recorded in this process",
         data.status || "HEALTHY"
       );
       const weather = data.external_data_status && data.external_data_status.weather;
@@ -169,7 +179,36 @@
       if (topDataStatus) {
         topDataStatus.textContent = "Data: Weather " + (weather || "NOT_AVAILABLE") + " • Geo " + (geo || "NOT_AVAILABLE");
       }
+      setTextIfPresent("settingsDatabaseStatus", data.database_status);
+      setTextIfPresent("settingsGeminiStatus", data.gemini_status);
+      setTextIfPresent("settingsBackendStatus", "HEALTHY");
     }
+  }
+
+  function setTextIfPresent(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value || "NOT_AVAILABLE";
+  }
+
+  function initSettingsControls() {
+    const preferenceMap = [
+      ["settingsTrafficOverlay", "toggleTrafficOverlay"],
+      ["settingsFloodOverlay", "toggleFloodOverlay"],
+      ["settingsEnergyOverlay", "toggleEnergyOverlay"],
+    ];
+    preferenceMap.forEach(([settingId, mapId]) => {
+      const setting = document.getElementById(settingId);
+      const mapControl = document.getElementById(mapId);
+      if (!setting || !mapControl) return;
+      setting.checked = mapControl.checked;
+      setting.addEventListener("change", () => {
+        mapControl.checked = setting.checked;
+        mapControl.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      mapControl.addEventListener("change", () => {
+        setting.checked = mapControl.checked;
+      });
+    });
   }
 
   async function syncWithBackend() {
@@ -189,6 +228,8 @@
       projectNameEl.textContent = info.project_name || "CityTwin AI";
       appVersionEl.textContent = "Version: " + (info.version || "0.1.0-phase1");
       envBadgeEl.textContent = info.environment || "development";
+      setTextIfPresent("settingsEnvironment", info.environment);
+      setTextIfPresent("settingsVersion", info.version);
 
       renderModules(info.available_modules || []);
 
@@ -201,6 +242,7 @@
         backendOnline ? "online" : "offline",
         backendOnline ? "System Online" : "System Degraded"
       );
+      setTextIfPresent("settingsBackendStatus", backendOnline ? "HEALTHY" : "UNAVAILABLE");
 
       updateOverviewStatus(operationsRes, trafficRes, floodRes, energyRes);
 
@@ -215,9 +257,9 @@
     }
   }
 
-  function switchSection(sectionId) {
+  function switchSection(sectionId, navButton) {
     navItems.forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.section === sectionId);
+      btn.classList.toggle("active", btn === navButton);
     });
     sections.forEach((sec) => {
       sec.classList.toggle("active", sec.id === "section-" + sectionId);
@@ -227,14 +269,20 @@
     if (sectionId === "overview" && window.CityTwinMap) {
       window.CityTwinMap.invalidateMapSize();
     }
+    if (navButton && navButton.dataset.action === "map") {
+      const mapPanel = document.getElementById("mapPanelWrapper");
+      if (mapPanel) mapPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.CityTwinMap) window.CityTwinMap.invalidateMapSize();
+    }
     if (sectionId === "monitoring" && window.CityTwinOperations) {
       window.CityTwinOperations.refresh();
     }
+    if (sectionId === "settings") syncWithBackend();
   }
 
   navItems.forEach((btn) => {
     btn.addEventListener("click", () => {
-      switchSection(btn.dataset.section);
+      switchSection(btn.dataset.section, btn);
     });
   });
 
@@ -247,6 +295,8 @@
   if (refreshBtn) {
     refreshBtn.addEventListener("click", syncWithBackend);
   }
+  const settingsRefreshBtn = document.getElementById("settingsRefreshBtn");
+  if (settingsRefreshBtn) settingsRefreshBtn.addEventListener("click", syncWithBackend);
 
   formatCurrentDate();
   setInterval(formatCurrentDate, 1000);
@@ -282,10 +332,43 @@
 
     function history() {
       try {
-        return JSON.parse(localStorage.getItem("citytwin_scenarios") || "[]");
+        const saved = JSON.parse(localStorage.getItem("citytwin_scenarios") || "[]");
+        return Array.isArray(saved) ? saved : [];
       } catch (error) {
         return [];
       }
+    }
+
+    function renderHistoryChart(item) {
+      if (typeof Chart === "undefined" || !Array.isArray(item.chart_values) ||
+          !Array.isArray(item.chart_labels) || !item.chart_values.some(Number.isFinite)) {
+        return;
+      }
+      const canvas = document.getElementById("chartSimLab");
+      if (chart) chart.destroy();
+      chart = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: item.chart_labels,
+          datasets: [{
+            label: item.chart_label,
+            data: item.chart_values,
+            backgroundColor: item.chart_labels.map((_, index) =>
+              index === 0 ? "#3b82f6" : index === 1 ? "#00d4ff" : "#00e5a8"
+            ),
+            borderRadius: 6,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: "#94a8c8" } } },
+          scales: {
+            x: { ticks: { color: "#94a8c8" }, grid: { color: "rgba(148,168,200,.08)" } },
+            y: { ticks: { color: "#94a8c8" }, grid: { color: "rgba(148,168,200,.08)" } },
+          },
+        },
+      });
     }
 
     function renderHistory() {
@@ -302,10 +385,22 @@
       items.slice(-8).reverse().forEach((item) => {
         const li = document.createElement("li");
         li.className = "module-item";
-        li.innerHTML =
-          "<div><strong>" + item.domain.toUpperCase() + " — " + item.zone + "</strong><br>" +
-          "<span style=\"color:var(--text-secondary)\">" + item.timestamp + "</span></div>" +
-          "<span class=\"module-status active\">SIMULATED</span>";
+        const summary = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = String(item.domain || "Scenario").toUpperCase() + " — " + String(item.zone || "Unknown zone");
+        const timestamp = document.createElement("small");
+        timestamp.textContent = item.timestamp || "Time not recorded";
+        const compareButton = document.createElement("button");
+        compareButton.className = "btn-secondary scenario-compare";
+        compareButton.type = "button";
+        const hasChart = Array.isArray(item.chart_values) && Array.isArray(item.chart_labels) &&
+          item.chart_values.some(Number.isFinite);
+        compareButton.textContent = hasChart ? "Compare" : "Unavailable";
+        compareButton.disabled = !hasChart;
+        if (!hasChart) compareButton.title = "This saved scenario predates comparison data.";
+        compareButton.addEventListener("click", () => renderHistoryChart(item));
+        summary.append(title, document.createElement("br"), timestamp);
+        li.append(summary, compareButton);
         historyList.appendChild(li);
       });
     }
@@ -372,73 +467,59 @@
         });
         const data = responsePayload.data || responsePayload;
         status.textContent = "SIMULATED";
-        result.innerHTML =
-          "<div class=\"zone-detail-card\"><h4>" + (data.zone_name || zoneName) + " — Simulated Result</h4>" +
-          "<pre style=\"white-space:pre-wrap;color:var(--text-secondary);font-size:.78rem\">" +
-          JSON.stringify(data, null, 2).replace(/[<>&]/g, (character) => ({
-            "<": "&lt;", ">": "&gt;", "&": "&amp;",
-          }[character])) +
-          "</pre></div>";
+        const resultCard = document.createElement("div");
+        resultCard.className = "zone-detail-card";
+        const resultTitle = document.createElement("h4");
+        resultTitle.textContent = (data.zone_name || zoneName) + " — Simulated Result";
+        const resultJson = document.createElement("pre");
+        resultJson.className = "scenario-json";
+        resultJson.textContent = JSON.stringify(data, null, 2);
+        resultCard.append(resultTitle, resultJson);
+        result.replaceChildren(resultCard);
 
-        const items = history();
-        items.push({
+        let labels = ["Baseline", "SIMULATED"];
+        let values = [];
+        let chartLabel = domain.toUpperCase();
+        if (domain === "traffic") {
+          values = [
+            data.baseline_scenario && data.baseline_scenario.congestion_score,
+            data.modified_scenario && data.modified_scenario.modelled_congestion_score,
+          ];
+          chartLabel = "Congestion Score (0–100)";
+        } else if (domain === "flood") {
+          const scenarios = Array.isArray(data.scenarios) ? data.scenarios : [];
+          labels = scenarios.map((scenario) => scenario.scenario_name);
+          values = scenarios.map((scenario) => scenario.modelled_risk_score);
+          chartLabel = "Modelled Flood Risk (0–100)";
+        } else {
+          values = [
+            data.baseline_scenario && data.baseline_scenario.consumption_kwh,
+            data.modified_scenario && data.modified_scenario.estimated_consumption_kwh,
+          ];
+          chartLabel = "Consumption (kWh)";
+        }
+
+        const savedScenario = {
           domain,
           zone: data.zone_name || zoneName,
           timestamp: new Date().toLocaleString(),
-        });
-        localStorage.setItem("citytwin_scenarios", JSON.stringify(items.slice(-50)));
-        renderHistory();
-        addActivity("Ran a " + domain + " simulated scenario.");
-
-        if (typeof Chart !== "undefined") {
-          const canvas = document.getElementById("chartSimLab");
-          if (chart) chart.destroy();
-          let labels = ["Baseline", "SIMULATED"];
-          let values = [];
-          let chartLabel = domain.toUpperCase();
-          if (domain === "traffic") {
-            values = [
-              data.baseline_scenario && data.baseline_scenario.congestion_score,
-              data.modified_scenario && data.modified_scenario.modelled_congestion_score,
-            ];
-            chartLabel = "Congestion Score (0–100)";
-          } else if (domain === "flood") {
-            const scenarios = Array.isArray(data.scenarios) ? data.scenarios : [];
-            labels = scenarios.map((scenario) => scenario.scenario_name);
-            values = scenarios.map((scenario) => scenario.modelled_risk_score);
-            chartLabel = "Modelled Flood Risk (0–100)";
-          } else {
-            values = [
-              data.baseline_scenario && data.baseline_scenario.consumption_kwh,
-              data.modified_scenario && data.modified_scenario.estimated_consumption_kwh,
-            ];
-            chartLabel = "Consumption (kWh)";
-          }
-          chart = new Chart(canvas.getContext("2d"), {
-            type: "bar",
-            data: {
-              labels,
-              datasets: [{
-                label: chartLabel,
-                data: values,
-                backgroundColor: ["#3b82f6", "#00d4ff"],
-                borderRadius: 6,
-              }],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { labels: { color: "#94a8c8" } } },
-              scales: {
-                x: { ticks: { color: "#94a8c8" }, grid: { color: "rgba(148,168,200,.08)" } },
-                y: { ticks: { color: "#94a8c8" }, grid: { color: "rgba(148,168,200,.08)" } },
-              },
-            },
-          });
+          chart_labels: labels,
+          chart_values: values,
+          chart_label: chartLabel,
+        };
+        renderHistoryChart(savedScenario);
+        try {
+          const items = history();
+          items.push(savedScenario);
+          localStorage.setItem("citytwin_scenarios", JSON.stringify(items.slice(-50)));
+          renderHistory();
+        } catch (storageError) {
+          status.textContent = "SIMULATED • NOT SAVED";
         }
+        addActivity("Ran a " + domain + " simulated scenario.");
       } catch (error) {
         status.textContent = "FAILED";
-        result.innerHTML = '<div style="color:#fb7185">' + error.message + '</div>';
+        result.textContent = error.message;
         addActivity("Scenario simulation failed: " + error.message);
       }
     });
@@ -474,4 +555,5 @@
   if (window.CityTwinOperations) {
     window.CityTwinOperations.init();
   }
+  initSettingsControls();
 })();

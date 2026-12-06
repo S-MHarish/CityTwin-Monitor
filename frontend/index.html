@@ -48,7 +48,7 @@
           <span class="nav-icon" aria-hidden="true">SL</span>
           <span>Simulation Lab</span>
         </button>
-        <button class="nav-item" data-section="overview" type="button">
+        <button class="nav-item" data-section="overview" data-action="map" type="button">
           <span class="nav-icon" aria-hidden="true">MP</span>
           <span>City Map</span>
         </button>
@@ -56,7 +56,7 @@
           <span class="nav-icon" aria-hidden="true">OP</span>
           <span>Operations Center</span>
         </button>
-        <button class="nav-item" data-section="monitoring" type="button">
+        <button class="nav-item" data-section="settings" type="button">
           <span class="nav-icon" aria-hidden="true">ST</span>
           <span>Settings</span>
         </button>
@@ -899,6 +899,38 @@
           </div>
         </section>
 
+        <section class="view-section" id="section-settings">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">WORKSPACE PREFERENCES</span>
+              <h2>Settings</h2>
+              <p>Adjust map overlays and view the active application configuration. Secrets are never shown here.</p>
+            </div>
+            <button class="btn-secondary" id="settingsRefreshBtn" type="button">Refresh System Status</button>
+          </div>
+          <div class="secondary-grid">
+            <article class="panel">
+              <div class="panel-header"><h3>Map Overlay Preferences</h3><span class="panel-badge">Interactive map</span></div>
+              <div class="settings-options">
+                <label><input id="settingsTrafficOverlay" type="checkbox" checked> Traffic congestion</label>
+                <label><input id="settingsFloodOverlay" type="checkbox"> Modelled flood-risk layer</label>
+                <label><input id="settingsEnergyOverlay" type="checkbox"> Synthetic energy demand</label>
+              </div>
+              <p class="settings-note">These controls mirror the map overlays on the Command Center. Flood-risk indicators are not warnings or certified forecasts.</p>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><h3>Application Configuration</h3><span class="panel-badge">Read-only</span></div>
+              <div class="settings-options">
+                <p>Environment <strong id="settingsEnvironment">NOT_AVAILABLE</strong></p>
+                <p>Application version <strong id="settingsVersion">NOT_AVAILABLE</strong></p>
+                <p>Backend connectivity <strong id="settingsBackendStatus">CHECKING</strong></p>
+                <p>Database <strong id="settingsDatabaseStatus">NOT_AVAILABLE</strong></p>
+                <p>AI provider <strong id="settingsGeminiStatus">NOT_AVAILABLE</strong></p>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <!-- SECTION: System Monitoring -->
         <section class="view-section" id="section-monitoring">
           <div class="welcome-banner">
@@ -913,6 +945,7 @@
           <div class="ops-status-grid" id="operationsStatusGrid" aria-live="polite">
             <article class="panel ops-card"><span class="kpi-label">Application</span><strong id="opsAppStatus">CHECKING</strong><small id="opsVersion">Version unavailable</small></article>
             <article class="panel ops-card"><span class="kpi-label">Backend API</span><strong id="opsBackendStatus">CHECKING</strong><small id="opsCheckedAt">Last check: NOT_AVAILABLE</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Readiness</span><strong id="opsReadinessStatus">CHECKING</strong><small>Application startup essentials</small></article>
             <article class="panel ops-card"><span class="kpi-label">Database</span><strong id="opsDatabaseStatus">CHECKING</strong><small>Supabase / local fallback</small></article>
             <article class="panel ops-card"><span class="kpi-label">AI Provider</span><strong id="opsAiStatus">CHECKING</strong><small>RULE_BASED_FALLBACK remains available</small></article>
             <article class="panel ops-card"><span class="kpi-label">Weather Data</span><strong id="opsWeatherStatus">CHECKING</strong><small>Open-Meteo source</small></article>

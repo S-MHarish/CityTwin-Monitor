@@ -6,6 +6,7 @@
 
   const ids = [
     "opsAppStatus", "opsVersion", "opsBackendStatus", "opsCheckedAt",
+    "opsReadinessStatus",
     "opsDatabaseStatus", "opsAiStatus", "opsWeatherStatus", "opsGeoStatus",
     "opsAgentStatus", "opsSimulationStatus", "opsAvgLatency", "opsP95Latency",
     "opsRequestCount", "opsExternalCalls", "opsRecentErrors", "opsDiagnostics",
@@ -90,8 +91,9 @@
       elements.operationsError.classList.add("hidden");
     }
     try {
-      const [health, info, operations] = await Promise.all([
+      const [health, readiness, info, operations] = await Promise.all([
         fetchJson("/health"),
+        fetchJson("/ready").catch(() => ({ data: { ready: false } })),
         fetchJson("/api/system/info"),
         fetchJson("/api/operations/status"),
       ]);
@@ -103,6 +105,7 @@
       setText("opsAppStatus", status.status || "NOT_AVAILABLE");
       setText("opsVersion", status.application && status.application.version);
       setText("opsBackendStatus", dataHealth.status || "NOT_AVAILABLE");
+      setText("opsReadinessStatus", readiness.data && readiness.data.ready ? "READY" : "NOT_READY");
       setText("opsCheckedAt", `Last check: ${status.checked_at || "NOT_AVAILABLE"}`);
       setText("opsDatabaseStatus", status.database_status);
       setText("opsAiStatus", status.gemini_status);
