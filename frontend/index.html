@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityTwin AI — Smart City Digital Twin Platform</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">CT</div>
+        <div class="brand-text">
+          <span class="brand-title">CityTwin AI</span>
+          <span class="brand-subtitle">Digital Twin OS</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="overview" type="button">
+          <span class="nav-icon" aria-hidden="true">CM</span>
+          <span>Command Center</span>
+        </button>
+        <button class="nav-item" data-section="traffic" type="button">
+          <span class="nav-icon" aria-hidden="true">TF</span>
+          <span>Traffic Intelligence</span>
+        </button>
+        <button class="nav-item" data-section="flood" type="button">
+          <span class="nav-icon" aria-hidden="true">FL</span>
+          <span>Flood Intelligence</span>
+        </button>
+        <button class="nav-item" data-section="energy" type="button">
+          <span class="nav-icon" aria-hidden="true">EN</span>
+          <span>Energy Intelligence</span>
+        </button>
+        <button class="nav-item" data-section="planner" type="button">
+          <span class="nav-icon" aria-hidden="true">AI</span>
+          <span>AI Command Center</span>
+        </button>
+        <button class="nav-item" data-section="simulator" type="button">
+          <span class="nav-icon" aria-hidden="true">SL</span>
+          <span>Simulation Lab</span>
+        </button>
+        <button class="nav-item" data-section="overview" type="button">
+          <span class="nav-icon" aria-hidden="true">MP</span>
+          <span>City Map</span>
+        </button>
+        <button class="nav-item" data-section="monitoring" type="button">
+          <span class="nav-icon" aria-hidden="true">OP</span>
+          <span>Operations Center</span>
+        </button>
+        <button class="nav-item" data-section="monitoring" type="button">
+          <span class="nav-icon" aria-hidden="true">ST</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer-card">
+        <span class="phase-pill">City Intelligence OS</span>
+        <p>Connected to the live Flask application and Phase 3–7 services.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">
+            &#9776;
+          </button>
+          <div>
+            <h1 class="topbar-title" id="projectName">CityTwin AI</h1>
+            <p class="topbar-subtitle">Chennai Smart City Digital Twin</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="status-badge" id="systemStatusBadge" title="Backend API connection status">
+            <span class="status-indicator checking" id="statusIndicator"></span>
+            <span id="statusText">Checking API...</span>
+          </div>
+          <div class="source-status" id="topDataStatus" title="Backend data-source status">Data Sources: Checking</div>
+          <div class="date-display" id="currentDate">--</div>
+          <div class="user-profile" title="User Profile Placeholder">
+            <div class="avatar">CA</div>
+            <div class="profile-meta">
+              <span class="profile-name">City Admin</span>
+              <span class="profile-role">Placeholder Profile</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="content">
+        <!-- SECTION: Overview + Interactive City Map -->
+        <section class="view-section active" id="section-overview">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">CHENNAI DIGITAL TWIN &bull; COMMAND OVERVIEW</span>
+              <h2 id="cityTwinHeading">Urban Intelligence Command Center</h2>
+              <p>
+                Integrated city operations, geospatial context, and domain intelligence across traffic,
+                flood, energy, and autonomous analysis.
+              </p>
+            </div>
+            <button class="btn-primary" id="refreshBtn" type="button">Refresh Telemetry</button>
+          </div>
+
+          <!-- Four Overview Cards (Phase 1 Placeholders) -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Traffic Status</span>
+                <span class="source-pill" id="overviewTrafficPill">Loading</span>
+              </div>
+              <div class="kpi-value" id="overviewTrafficStatus">--</div>
+              <p class="kpi-note" id="overviewTrafficNote">Loading traffic analytics</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Flood Risk</span>
+                <span class="source-pill" id="overviewFloodPill">Loading</span>
+              </div>
+              <div class="kpi-value" id="overviewFloodStatus">--</div>
+              <p class="kpi-note" id="overviewFloodNote">Loading modelled flood risk</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Energy Usage</span>
+                <span class="source-pill" id="overviewEnergyPill">Loading</span>
+              </div>
+              <div class="kpi-value" id="overviewEnergyStatus">--</div>
+              <p class="kpi-note" id="overviewEnergyNote">Loading synthetic energy data</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">AI Agents</span>
+                <span class="source-pill" id="overviewAgentPill">Loading</span>
+              </div>
+              <div class="kpi-value" id="overviewAgentStatus">Standby</div>
+              <p class="kpi-note" id="overviewAgentNote">Run coordinated city analysis</p>
+            </article>
+          </div>
+
+          <!-- Map Toolbar -->
+          <div class="map-toolbar panel">
+            <div class="toolbar-row">
+              <form class="search-group" id="zoneSearchForm">
+                <input
+                  type="text"
+                  id="zoneSearchInput"
+                  list="zoneSuggestions"
+                  placeholder="Search Chennai zone (e.g. T. Nagar, Adyar)..."
+                  aria-label="Search city zone"
+                />
+                <datalist id="zoneSuggestions"></datalist>
+                <button class="btn-primary" type="submit">Search Zone</button>
+              </form>
+
+              <div class="toolbar-controls">
+                <label class="control-label" for="layerSelect">Layer:</label>
+                <select id="layerSelect" class="select-input" aria-label="Select map layer">
+                  <option value="osm" selected>Standard OpenStreetMap</option>
+                  <option value="satellite" disabled>
+                    Satellite Imagery (Unavailable — No permitted provider configured)
+                  </option>
+                </select>
+                <button class="btn-secondary" id="resetMapBtn" type="button">Reset Map</button>
+                <button class="btn-secondary" id="fullscreenMapBtn" type="button">Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="toolbar-filters">
+              <span class="filter-title">Marker Filters (Demo):</span>
+              <label class="filter-checkbox">
+                <input type="checkbox" id="filterAll" checked />
+                <span>Show all locations</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" class="category-filter" value="traffic" checked />
+                <span>Traffic points</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" class="category-filter" value="flood" checked />
+                <span>Flood points</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" class="category-filter" value="energy" checked />
+                <span>Energy points</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" class="category-filter" value="general" checked />
+                <span>General locations</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" id="toggleTrafficOverlay" checked />
+                <span>Traffic congestion overlay (Demo)</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" id="toggleFloodOverlay" />
+                <span>Flood risk overlay (Modelled)</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" id="toggleEnergyOverlay" />
+                <span>Energy demand overlay (Synthetic)</span>
+              </label>
+              <span class="search-feedback" id="searchFeedback" role="status"></span>
+            </div>
+          </div>
+
+          <!-- Main Map + Selected Zone Right Panel -->
+          <div class="map-workspace">
+            <article class="panel panel-map-main" id="mapPanelWrapper">
+              <div class="panel-header">
+                <h3>Interactive City Map — Chennai</h3>
+                <span class="panel-badge" id="mapStatsBadge">Loading map data...</span>
+              </div>
+
+              <div class="map-container-wrap" id="cityMapContainer">
+                <div id="cityMap" class="leaflet-map-canvas"></div>
+
+                <div class="map-overlay-state" id="mapLoadingState">
+                  <span>Loading Chennai geographic layers...</span>
+                </div>
+                <div class="map-overlay-state hidden error" id="mapErrorState">
+                  <span id="mapErrorMessage">Unable to load map data.</span>
+                </div>
+                <div class="map-overlay-state hidden" id="mapEmptyState">
+                  <span>No demonstration markers match the selected filters.</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Right Panel: Selected Zone Information -->
+            <aside class="panel zone-panel" id="zoneInfoPanel">
+              <div class="panel-header">
+                <h3>Selected Zone Info</h3>
+                <button class="btn-link" id="resetZoneBtn" type="button">Reset Selection</button>
+              </div>
+
+              <div class="zone-details-body" id="zoneDetailsBody">
+                <div class="zone-empty-state">
+                  <p>Click any highlighted zone polygon on the map or use the zone search bar to inspect details.</p>
+                </div>
+              </div>
+
+              <div class="zone-quick-list-wrap">
+                <h4>Chennai Demo Zones</h4>
+                <div class="zone-chips" id="zoneChips"></div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Bottom Bar: Map Legend & Data Transparency -->
+          <div class="map-bottom-bar panel">
+            <div class="legend-group">
+              <h4>Map Legend (Demonstration)</h4>
+              <div class="legend-items">
+                <span class="legend-item"><i class="dot dot-traffic"></i> Traffic Point</span>
+                <span class="legend-item"><i class="dot dot-flood"></i> Flood Point</span>
+                <span class="legend-item"><i class="dot dot-energy"></i> Energy Point</span>
+                <span class="legend-item"><i class="dot dot-general"></i> General Location</span>
+                <span class="legend-item"><i class="zone-swatch"></i> Approx. Demo Zone</span>
+              </div>
+            </div>
+            <div class="transparency-group" id="dataTransparencyBox">
+              <h4>Data Source &amp; Transparency</h4>
+              <p id="transparencyText">
+                <strong>OpenStreetMap:</strong> Geographic map data.
+                <strong>Demonstration data:</strong> Sample city zones and markers only — not live sensors or official municipal boundaries.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 1 Intelligence Overview & Activity Panels -->
+          <div class="secondary-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>City Intelligence Overview</h3>
+                <span class="panel-badge" id="envBadge">Loading...</span>
+              </div>
+              <ul class="module-list" id="moduleOverviewList">
+                <li class="module-item">
+                  <span>Loading module registry from backend...</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Recent System Activity</h3>
+                <span class="panel-badge">Live Log</span>
+              </div>
+              <ul class="activity-list" id="activityList">
+                <li class="activity-item">
+                  <span class="activity-time">--:--:--</span>
+                  <span class="activity-msg">Initializing dashboard client...</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION: Data Intelligence (Phase 3) -->
+        <section class="view-section" id="section-data">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">PHASE 3 &bull; DATA COLLECTION &amp; DATABASE INTEGRATION</span>
+              <h2>Data Intelligence — Chennai Telemetry &amp; Sources</h2>
+              <p>
+                Live/cached Open-Meteo weather &amp; rainfall, OpenStreetMap Overpass urban features,
+                and Supabase PostgreSQL / local fallback status with strict source transparency.
+              </p>
+            </div>
+            <div class="toolbar-controls">
+              <button class="btn-secondary" id="refreshDataBtn" type="button">Refresh Data</button>
+              <button class="btn-primary" id="collectDataBtn" type="button">Collect Live Data</button>
+            </div>
+          </div>
+
+          <div class="data-status-banner hidden" id="dataLoadingBanner">
+            Loading city data intelligence...
+          </div>
+          <div class="data-status-banner error hidden" id="dataErrorBanner"></div>
+
+          <div class="data-cards-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Weather Information</span>
+                <span class="source-pill" id="weatherStatusPill">--</span>
+              </div>
+              <div class="kpi-value" id="weatherTempValue">Unavailable</div>
+              <p class="kpi-note" id="weatherDetailsText">Waiting for Open-Meteo data...</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Rainfall &amp; Precipitation</span>
+                <span class="source-pill" id="rainfallStatusPill">--</span>
+              </div>
+              <div class="kpi-value" id="rainfallValue">Unavailable</div>
+              <p class="kpi-note" id="rainfallDetailsText">Waiting for precipitation data...</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Geographic Features</span>
+                <span class="source-pill" id="geoStatusPill">--</span>
+              </div>
+              <div class="kpi-value" id="geoCountValue">0 Features</div>
+              <p class="kpi-note" id="geoDetailsText">OpenStreetMap / Overpass API</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Database Connection</span>
+                <span class="source-pill" id="dbStatusPill">--</span>
+              </div>
+              <div class="kpi-value" id="dbModeValue">Checking...</div>
+              <p class="kpi-note" id="dbDetailsText">Supabase PostgreSQL</p>
+            </article>
+          </div>
+
+          <div class="secondary-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>External &amp; Internal Data Sources</h3>
+                <span class="panel-badge" id="lastUpdateBadge">Last update: --</span>
+              </div>
+              <ul class="module-list" id="dataSourcesList">
+                <li class="module-item"><span>Loading data sources...</span></li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Hourly Forecast Preview (Open-Meteo)</h3>
+                <span class="panel-badge" id="forecastStatusBadge">--</span>
+              </div>
+              <ul class="activity-list" id="forecastList">
+                <li class="activity-item">
+                  <span class="activity-time">--:--</span>
+                  <span class="activity-msg">Loading hourly forecast...</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION: Traffic Intelligence (Phase 4) -->
+        <section class="view-section" id="section-traffic">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">PHASE 4 &bull; TRAFFIC INTELLIGENCE SYSTEM</span>
+              <h2>Traffic Intelligence — Chennai Demonstration Zones</h2>
+              <p>
+                Deterministic congestion analysis, hotspot ranking, scenario simulation, and rule-based
+                recommendations. Clearly labelled synthetic demonstration data — not live Chennai traffic.
+              </p>
+            </div>
+            <div class="toolbar-controls">
+              <span class="source-pill" id="trafficStatusPill">--</span>
+              <button class="btn-primary" id="refreshTrafficBtn" type="button">Refresh Traffic</button>
+            </div>
+          </div>
+
+          <div class="data-status-banner hidden" id="trafficLoadingBanner">
+            Loading traffic intelligence analytics...
+          </div>
+          <div class="data-status-banner error hidden" id="trafficErrorBanner"></div>
+
+          <!-- A. Traffic Overview Cards -->
+          <div class="data-cards-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Monitored Zones</span>
+                <span class="source-pill" id="trafficZonesPill">SYNTHETIC</span>
+              </div>
+              <div class="kpi-value" id="trafficTotalZones">--</div>
+              <p class="kpi-note">Chennai demonstration zones analyzed</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">High / Severe Zones</span>
+                <span class="placeholder-tag">Hotspots</span>
+              </div>
+              <div class="kpi-value" id="trafficHighZones">--</div>
+              <p class="kpi-note">Zones with congestion score &ge; 60</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Avg Congestion Score</span>
+                <span class="placeholder-tag">0–100 Scale</span>
+              </div>
+              <div class="kpi-value" id="trafficAvgScore">--</div>
+              <p class="kpi-note">Modelled from utilization &amp; speed drop</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Traffic Observations</span>
+                <span class="placeholder-tag">Demo</span>
+              </div>
+              <div class="kpi-value" id="trafficObsCount">--</div>
+              <p class="kpi-note" id="trafficSourceNote">Synthetic demonstration dataset</p>
+            </article>
+          </div>
+
+          <!-- B. Traffic Analytics (Chart.js) -->
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Congestion Score by Zone</h3>
+                <span class="panel-badge">Modelled (Demo)</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartCongestionByZone"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Vehicle Count by Zone</h3>
+                <span class="panel-badge">Synthetic</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartVehiclesByZone"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Congestion Category Distribution</h3>
+                <span class="panel-badge">4 Tiers</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartCategoryDist"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Average Speed by Zone (km/h)</h3>
+                <span class="panel-badge">Demo</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartSpeedByZone"></canvas></div>
+            </article>
+          </div>
+
+          <!-- C. Hotspot Table & E. Recommendations -->
+          <div class="secondary-grid" style="margin-bottom: 1.25rem;">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Congestion Hotspots (Ranked)</h3>
+                <span class="panel-badge" id="hotspotCountBadge">0 Hotspots</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Zone</th>
+                      <th>Category</th>
+                      <th>Score</th>
+                      <th>Observed</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody id="hotspotTableBody">
+                    <tr><td colspan="6">Loading hotspots...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Rule-Based Recommendations</h3>
+                <span class="panel-badge">Deterministic</span>
+              </div>
+              <ul class="module-list" id="trafficRecommendationsList">
+                <li class="module-item"><span>Loading recommendations...</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- D. Traffic Scenario Simulator -->
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Traffic Scenario Simulator (Baseline vs. Modified)</h3>
+              <span class="panel-badge">Scenario Estimate Only</span>
+            </div>
+            <form class="sim-form" id="trafficSimForm">
+              <div class="sim-field">
+                <label for="simZoneSelect">Target Zone</label>
+                <select id="simZoneSelect" class="select-input"></select>
+              </div>
+              <div class="sim-field">
+                <label for="simDemandInput">Traffic Demand Change (%)</label>
+                <input type="number" id="simDemandInput" class="select-input" value="20" min="-80" max="200" step="5" />
+              </div>
+              <div class="sim-field">
+                <label for="simCapacityInput">Road Capacity Change (%)</label>
+                <input type="number" id="simCapacityInput" class="select-input" value="0" min="-70" max="200" step="5" />
+              </div>
+              <div class="sim-field sim-actions">
+                <button class="btn-primary" type="submit">Run Simulation</button>
+              </div>
+            </form>
+
+            <div class="sim-results-grid">
+              <div id="simComparisonBox" class="zone-empty-state">
+                Adjust demand/capacity assumptions and click <strong>Run Simulation</strong> to compare baseline vs. modified estimates.
+              </div>
+              <div class="chart-wrap"><canvas id="chartSimComparison"></canvas></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: Flood Intelligence (Phase 5) -->
+        <section class="view-section" id="section-flood">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">PHASE 5 &bull; URBAN FLOOD INTELLIGENCE SYSTEM</span>
+              <h2>Flood Risk Intelligence — Chennai Demonstration Zones</h2>
+              <p>
+                Transparent, modelled flood-risk indicators combining city-level Open-Meteo rainfall
+                context with approximate zone geography. High indicators identify priority areas for
+                investigation — not confirmed flooding or inundation depth.
+              </p>
+            </div>
+            <div class="toolbar-controls">
+              <span class="source-pill" id="floodStatusPill">--</span>
+              <button class="btn-primary" id="refreshFloodBtn" type="button">Refresh Flood Risk</button>
+            </div>
+          </div>
+
+          <div class="data-status-banner hidden" id="floodLoadingBanner">
+            Loading flood intelligence analytics...
+          </div>
+          <div class="data-status-banner error hidden" id="floodErrorBanner"></div>
+
+          <!-- A. Flood Overview Cards -->
+          <div class="data-cards-grid">
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Rainfall Observations</span>
+                <span class="source-pill" id="floodRainPill">--</span>
+              </div>
+              <div class="kpi-value" id="floodRainCount">--</div>
+              <p class="kpi-note">City-level Open-Meteo periods available</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Zones Analyzed</span>
+                <span class="placeholder-tag">Demo Zones</span>
+              </div>
+              <div class="kpi-value" id="floodZonesCount">--</div>
+              <p class="kpi-note">Chennai demonstration zones assessed</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Priority Zones</span>
+                <span class="placeholder-tag">High / Very High</span>
+              </div>
+              <div class="kpi-value" id="floodHighCount">--</div>
+              <p class="kpi-note">Priority areas for further investigation</p>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Terrain / Elevation</span>
+                <span class="source-pill status-unavailable">UNAVAILABLE</span>
+              </div>
+              <div class="kpi-value" id="floodTerrainStatus">Not Configured</div>
+              <p class="kpi-note">Excluded from score; weights re-normalized</p>
+            </article>
+          </div>
+
+          <!-- B & C. Rainfall & Flood Risk Analytics (Chart.js) -->
+          <div class="charts-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Rainfall Over Time (Open-Meteo Forecast)</h3>
+                <span class="panel-badge" id="floodRainSourceBadge">City-Level</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartFloodRainfall"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Modelled Risk Indicator by Zone</h3>
+                <span class="panel-badge">Modelled (0–100)</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartFloodRiskByZone"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Risk Category Distribution</h3>
+                <span class="panel-badge">4 Tiers</span>
+              </div>
+              <div class="chart-wrap"><canvas id="chartFloodDist"></canvas></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Data Availability &amp; Transparency</h3>
+                <span class="panel-badge">Honest Disclosure</span>
+              </div>
+              <div id="floodTransparencyPanel" class="zone-detail-card" style="height:250px;overflow:auto;">
+                <div class="zone-meta-row"><strong>Observed:</strong> City-level Open-Meteo rainfall &amp; precipitation.</div>
+                <div class="zone-meta-row"><strong>Calculated:</strong> Weighted risk indicator (62.5% rainfall / 37.5% geo context).</div>
+                <div class="zone-meta-row"><strong>Synthetic:</strong> Approximate zone geographic vulnerability context.</div>
+                <div class="zone-meta-row"><strong>Unavailable:</strong> Terrain/elevation DEM (excluded, never invented).</div>
+              </div>
+            </article>
+          </div>
+
+          <!-- D. Flood Hotspot Table & Mitigation Recommendations -->
+          <div class="secondary-grid" style="margin-bottom: 1.25rem;">
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Investigation Priority Zones</h3>
+                <span class="panel-badge">Not Confirmed Floods</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Zone</th>
+                      <th>Score</th>
+                      <th>Category</th>
+                      <th>Main Factors</th>
+                      <th>Confidence</th>
+                    </tr>
+                  </thead>
+                  <tbody id="floodHotspotTableBody">
+                    <tr><td colspan="6">Loading flood priorities...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <h3>Mitigation &amp; Data-Gap Recommendations</h3>
+                <span class="panel-badge">Rule-Based</span>
+              </div>
+              <ul class="module-list" id="floodRecommendationsList">
+                <li class="module-item"><span>Loading recommendations...</span></li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- What-If Rainfall Scenario Simulator -->
+          <article class="panel">
+            <div class="panel-header">
+              <h3>What-If Rainfall Scenario Simulator</h3>
+              <span class="panel-badge">Hypothetical Model Output</span>
+            </div>
+            <form class="sim-form" id="floodSimForm">
+              <div class="sim-field">
+                <label for="floodSimZoneSelect">Target Zone</label>
+                <select id="floodSimZoneSelect" class="select-input"></select>
+              </div>
+              <div class="sim-field">
+                <label for="floodSimMultInput">Rainfall Multiplier (0.5x – 5.0x)</label>
+                <input type="number" id="floodSimMultInput" class="select-input" value="2.0" min="0.5" max="5.0" step="0.5" />
+              </div>
+              <div class="sim-field">
+                <label for="floodSimAddInput">Additional Rainfall (mm)</label>
+                <input type="number" id="floodSimAddInput" class="select-input" value="25" min="0" max="250" step="5" />
+              </div>
+              <div class="sim-field sim-actions">
+                <button class="btn-primary" type="submit">Simulate Rainfall</button>
+              </div>
+            </form>
+
+            <div class="sim-results-grid">
+              <div id="floodSimComparisonBox" class="zone-empty-state">
+                Select a zone and hypothetical rainfall parameters, then click <strong>Simulate Rainfall</strong>.
+              </div>
+              <div class="chart-wrap"><canvas id="chartFloodSim"></canvas></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: Energy Intelligence -->
+        <section class="view-section" id="section-energy">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">PHASE 6 &bull; ENERGY INTELLIGENCE SYSTEM</span>
+              <h2>Energy Intelligence — Chennai Demonstration Zones</h2>
+              <p>Synthetic energy demand, renewable contribution, estimated emissions, and hypothetical scenario analysis. No live electricity-grid connection.</p>
+            </div>
+            <div class="toolbar-controls">
+              <span class="source-pill" id="energyStatusPill">--</span>
+              <button class="btn-primary" id="refreshEnergyBtn" type="button">Refresh Energy</button>
+            </div>
+          </div>
+
+          <div class="data-status-banner hidden" id="energyLoadingBanner">Loading energy intelligence analytics...</div>
+          <div class="data-status-banner error hidden" id="energyErrorBanner"></div>
+
+          <div class="data-cards-grid">
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Total Consumption</span><span class="source-pill" id="energyKpiStatus">SYNTHETIC</span></div><div class="kpi-value" id="energyTotalConsumption">--</div><p class="kpi-note">kWh across 8 demonstration zones</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Peak Demand</span><span class="placeholder-tag">Zone Maximum</span></div><div class="kpi-value" id="energyPeakDemand">--</div><p class="kpi-note">kW peak synthetic demand</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Renewable Contribution</span><span class="placeholder-tag">Synthetic</span></div><div class="kpi-value" id="energyRenewablePct">--</div><p class="kpi-note">Renewable share of total consumption</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Estimated Emissions</span><span class="placeholder-tag">Calculated Estimate</span></div><div class="kpi-value" id="energyEmissions">--</div><p class="kpi-note">kg CO2e using configurable 0.86 factor assumption</p></article>
+          </div>
+
+          <div class="charts-grid">
+            <article class="panel"><div class="panel-header"><h3>Consumption by Zone</h3><span class="panel-badge">kWh / Synthetic</span></div><div class="chart-wrap"><canvas id="chartEnergyConsumption"></canvas></div></article>
+            <article class="panel"><div class="panel-header"><h3>Renewable vs Non-Renewable</h3><span class="panel-badge">kWh / Synthetic</span></div><div class="chart-wrap"><canvas id="chartEnergyRenewable"></canvas></div></article>
+            <article class="panel"><div class="panel-header"><h3>Peak Demand Comparison</h3><span class="panel-badge">kW / Synthetic</span></div><div class="chart-wrap"><canvas id="chartEnergyDemand"></canvas></div></article>
+            <article class="panel"><div class="panel-header"><h3>Estimated Emissions by Zone</h3><span class="panel-badge">kg CO2e / Estimated</span></div><div class="chart-wrap"><canvas id="chartEnergyEmissions"></canvas></div></article>
+          </div>
+
+          <div class="secondary-grid" style="margin-bottom:1.25rem;">
+            <article class="panel">
+              <div class="panel-header"><h3>Zone Energy Comparison</h3><span class="panel-badge">All 8 Zones</span></div>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Zone</th><th>Consumption kWh</th><th>Peak kW</th><th>Renewable %</th><th>Emissions kg</th><th>Demand</th><th>Status</th></tr></thead><tbody id="energyZoneTableBody"><tr><td colspan="7">Loading zone energy data...</td></tr></tbody></table></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><h3>High-Demand Zones</h3><span class="panel-badge" id="energyHighDemandBadge">--</span></div>
+              <ul class="module-list" id="energyHighDemandList"><li class="module-item"><span>Loading high-demand zones...</span></li></ul>
+            </article>
+          </div>
+
+          <article class="panel" style="margin-bottom:1.25rem;">
+            <div class="panel-header"><h3>What-If Energy Simulator</h3><span class="panel-badge">Hypothetical Scenario Only</span></div>
+            <form class="sim-form" id="energySimForm">
+              <div class="sim-field"><label for="energySimZoneSelect">Target Zone (optional)</label><select id="energySimZoneSelect" class="select-input"><option value="">All CityTwin Demo Zones</option></select></div>
+              <div class="sim-field"><label for="energyDemandInput">Energy Demand Change (%)</label><input type="number" id="energyDemandInput" class="select-input" value="10" min="-50" max="100" step="5"></div>
+              <div class="sim-field"><label for="energyRenewableInput">Renewable Contribution (%)</label><input type="number" id="energyRenewableInput" class="select-input" value="30" min="0" max="100" step="5"></div>
+              <div class="sim-field"><label for="energyEfficiencyInput">Energy-Saving Improvement (%)</label><input type="number" id="energyEfficiencyInput" class="select-input" value="15" min="0" max="50" step="5"></div>
+              <div class="sim-field sim-actions"><button class="btn-primary" type="submit">Run Energy Simulation</button></div>
+            </form>
+            <div class="sim-results-grid">
+              <div id="energySimComparisonBox" class="zone-empty-state">Adjust hypothetical assumptions and run the reproducible energy scenario.</div>
+              <div class="chart-wrap"><canvas id="chartEnergySim"></canvas></div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header"><h3>Actionable Energy Recommendations</h3><span class="panel-badge">Deterministic</span></div>
+            <ul class="module-list" id="energyRecommendationsList"><li class="module-item"><span>Loading recommendations...</span></li></ul>
+          </article>
+        </section>
+
+        <!-- SECTION: AI City Planner -->
+        <section class="view-section" id="section-planner">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">PHASE 7 &bull; MULTI-AGENT AI COMMAND CENTER</span>
+              <h2>AI Command Center — Combined City Intelligence</h2>
+              <p>Traffic, flood, energy, and city planning agents analyze existing deterministic services. Numerical facts remain source-derived; Gemini is optional and used only for explanation refinement.</p>
+            </div>
+            <div class="toolbar-controls">
+              <span class="source-pill" id="agentStatusPill">--</span>
+              <button class="btn-primary" id="runCityIntelligenceBtn" type="button">Run City Intelligence Analysis</button>
+            </div>
+          </div>
+
+          <div class="data-status-banner hidden" id="agentLoadingBanner">Running coordinated city intelligence analysis...</div>
+          <div class="data-status-banner error hidden" id="agentErrorBanner"></div>
+
+          <div class="data-cards-grid agent-cards-grid">
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Traffic Agent</span><span class="source-pill" id="trafficAgentStatus">--</span></div><div class="kpi-value" id="trafficAgentSummary">Waiting</div><p class="kpi-note" id="trafficAgentData">Phase 4 analytics</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Flood Agent</span><span class="source-pill" id="floodAgentStatus">--</span></div><div class="kpi-value" id="floodAgentSummary">Waiting</div><p class="kpi-note" id="floodAgentData">Phase 5 modelled risk</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Energy Agent</span><span class="source-pill" id="energyAgentStatus">--</span></div><div class="kpi-value" id="energyAgentSummary">Waiting</div><p class="kpi-note" id="energyAgentData">Phase 6 synthetic data</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">City Planning Agent</span><span class="source-pill" id="planningAgentStatus">--</span></div><div class="kpi-value" id="planningAgentSummary">Waiting</div><p class="kpi-note" id="planningAgentData">Validated cross-domain findings</p></article>
+            <article class="kpi-card"><div class="kpi-header"><span class="kpi-label">Central Coordinator</span><span class="source-pill" id="coordinatorAgentStatus">--</span></div><div class="kpi-value" id="responseSourceValue">Waiting</div><p class="kpi-note" id="coordinatorStatus">Response source: <span id="responseSourceStatus">--</span></p></article>
+          </div>
+
+          <div class="secondary-grid" style="margin-bottom:1.25rem;">
+            <article class="panel"><div class="panel-header"><h3>Central Coordinator Report</h3><span class="panel-badge" id="reportOverallStatus">Not Run</span></div><div id="coordinatorReport" class="zone-detail-card" style="min-height:220px;">Run the city intelligence analysis to generate the combined report.</div></article>
+            <article class="panel"><div class="panel-header"><h3>Cross-Domain Findings</h3><span class="panel-badge" id="crossDomainCount">0 Findings</span></div><ul class="module-list" id="crossDomainList"><li class="module-item"><span>No analysis run yet.</span></li></ul></article>
+          </div>
+
+          <div class="charts-grid">
+            <article class="panel"><div class="panel-header"><h3>Traffic Agent</h3><span class="panel-badge" id="trafficAgentBadge">Pending</span></div><div id="trafficAgentPanel" class="zone-detail-card" style="min-height:250px;">Waiting for coordinated execution.</div></article>
+            <article class="panel"><div class="panel-header"><h3>Flood Agent</h3><span class="panel-badge" id="floodAgentBadge">Pending</span></div><div id="floodAgentPanel" class="zone-detail-card" style="min-height:250px;">Waiting for coordinated execution.</div></article>
+            <article class="panel"><div class="panel-header"><h3>Energy Agent</h3><span class="panel-badge" id="energyAgentBadge">Pending</span></div><div id="energyAgentPanel" class="zone-detail-card" style="min-height:250px;">Waiting for coordinated execution.</div></article>
+            <article class="panel"><div class="panel-header"><h3>City Planning Agent</h3><span class="panel-badge" id="planningAgentBadge">Pending</span></div><div id="planningAgentPanel" class="zone-detail-card" style="min-height:250px;">Waiting for coordinated execution.</div></article>
+          </div>
+        </section>
+
+        <!-- SECTION: Scenario Simulator -->
+        <section class="view-section" id="section-simulator">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">SIMULATION LAB &bull; HYPOTHETICAL ANALYSIS</span>
+              <h2>Cross-Domain Scenario Studio</h2>
+              <p>Run the existing deterministic simulation engines and compare saved browser-local scenario results. All outcomes are simulated, not forecasts.</p>
+            </div>
+            <button class="btn-secondary" id="clearScenarioHistoryBtn" type="button">Clear History</button>
+          </div>
+          <div class="simulator-tabs" role="tablist" aria-label="Simulation domains">
+            <button class="simulator-tab active" type="button" data-sim-domain="traffic">Traffic</button>
+            <button class="simulator-tab" type="button" data-sim-domain="flood">Rainfall / Flood</button>
+            <button class="simulator-tab" type="button" data-sim-domain="energy">Energy</button>
+          </div>
+          <div class="sim-lab-grid">
+            <article class="panel sim-lab-control">
+              <div class="panel-header"><h3 id="simLabTitle">Traffic Stress Scenario</h3><span class="panel-badge">SIMULATED</span></div>
+              <form id="simLabForm" class="sim-lab-form">
+                <label for="simLabZone">Target Zone</label>
+                <select id="simLabZone" class="select-input"></select>
+                <div id="simLabTrafficFields">
+                  <label for="simLabDemand">Demand Change (%)</label>
+                  <input id="simLabDemand" class="select-input" type="number" value="20" min="-80" max="200" step="5">
+                  <label for="simLabCapacity">Capacity Change (%)</label>
+                  <input id="simLabCapacity" class="select-input" type="number" value="0" min="-70" max="200" step="5">
+                </div>
+                <div id="simLabFloodFields" class="hidden">
+                  <label for="simLabMultiplier">Rainfall Multiplier</label>
+                  <input id="simLabMultiplier" class="select-input" type="number" value="2" min="0.5" max="5" step="0.5">
+                  <label for="simLabRainfall">Additional Rainfall (mm)</label>
+                  <input id="simLabRainfall" class="select-input" type="number" value="25" min="0" max="250" step="5">
+                </div>
+                <div id="simLabEnergyFields" class="hidden">
+                  <label for="simLabEnergyDemand">Demand Change (%)</label>
+                  <input id="simLabEnergyDemand" class="select-input" type="number" value="10" min="-50" max="100" step="5">
+                  <label for="simLabRenewable">Renewable Share (%)</label>
+                  <input id="simLabRenewable" class="select-input" type="number" value="30" min="0" max="100" step="5">
+                  <label for="simLabEfficiency">Efficiency Improvement (%)</label>
+                  <input id="simLabEfficiency" class="select-input" type="number" value="15" min="0" max="50" step="5">
+                </div>
+                <button class="btn-primary" type="submit" id="runSimLabBtn">Run Simulation</button>
+              </form>
+            </article>
+            <article class="panel sim-lab-result">
+              <div class="panel-header"><h3>Scenario Result</h3><span class="panel-badge" id="simLabStatus">READY</span></div>
+              <div id="simLabResult" class="zone-empty-state">Configure a hypothetical scenario and run the existing backend engine.</div>
+            </article>
+          </div>
+          <div class="sim-lab-grid">
+            <article class="panel">
+              <div class="panel-header"><h3>Baseline vs. Scenario</h3><span class="panel-badge">CHART</span></div>
+              <div class="chart-wrap"><canvas id="chartSimLab"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><h3>Scenario History</h3><span class="panel-badge" id="scenarioHistoryCount">0 Saved</span></div>
+              <ul class="module-list" id="scenarioHistoryList"><li class="module-item"><span>No browser-local scenario history.</span></li></ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION: System Monitoring -->
+        <section class="view-section" id="section-monitoring">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">PHASE 9 &bull; OPERATIONS AND RELIABILITY</span>
+              <h2>CITY OPERATIONS CENTER</h2>
+              <p>Live application and dependency status, bounded API timing samples, and safe recent error metadata. Metrics are process-local and are not an uptime guarantee.</p>
+            </div>
+            <button class="btn-primary" id="operationsRefreshBtn" type="button">Refresh Operations Status</button>
+          </div>
+          <div class="data-status-banner error hidden" id="operationsError" role="alert"></div>
+          <div class="ops-status-grid" id="operationsStatusGrid" aria-live="polite">
+            <article class="panel ops-card"><span class="kpi-label">Application</span><strong id="opsAppStatus">CHECKING</strong><small id="opsVersion">Version unavailable</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Backend API</span><strong id="opsBackendStatus">CHECKING</strong><small id="opsCheckedAt">Last check: NOT_AVAILABLE</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Database</span><strong id="opsDatabaseStatus">CHECKING</strong><small>Supabase / local fallback</small></article>
+            <article class="panel ops-card"><span class="kpi-label">AI Provider</span><strong id="opsAiStatus">CHECKING</strong><small>RULE_BASED_FALLBACK remains available</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Weather Data</span><strong id="opsWeatherStatus">CHECKING</strong><small>Open-Meteo source</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Geographic Data</span><strong id="opsGeoStatus">CHECKING</strong><small>OpenStreetMap / Overpass</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Multi-Agent System</span><strong id="opsAgentStatus">CHECKING</strong><small>Latest in-process execution</small></article>
+            <article class="panel ops-card"><span class="kpi-label">Simulation Engine</span><strong id="opsSimulationStatus">CHECKING</strong><small>Existing deterministic handlers</small></article>
+          </div>
+          <div class="secondary-grid" style="margin-bottom:1.25rem;">
+            <article class="panel">
+              <div class="panel-header"><h3>Measured API Response Time</h3><span class="panel-badge">Process-local rolling window</span></div>
+              <div class="ops-metrics">
+                <p>Average: <strong id="opsAvgLatency">NOT_AVAILABLE</strong></p>
+                <p>p95: <strong id="opsP95Latency">NOT_AVAILABLE</strong></p>
+                <p>Requests in window: <strong id="opsRequestCount">NOT_AVAILABLE</strong></p>
+                <p>External calls in window: <strong id="opsExternalCalls">NOT_AVAILABLE</strong></p>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><h3>Recent Server Errors</h3><span class="panel-badge">Safe metadata only</span></div>
+              <ul class="module-list" id="opsRecentErrors"><li class="module-item"><span>No recent server errors reported.</span></li></ul>
+            </article>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Component Diagnostics</h3>
+              <span class="panel-badge">Checked by backend</span>
+            </div>
+            <ul class="module-list" id="opsDiagnostics"><li class="module-item"><span>Waiting for operational diagnostics...</span></li></ul>
+          </div>
+          <div class="panel" style="margin-top:1.25rem;">
+            <div class="panel-header"><h3>Backend &amp; API Diagnostics</h3><span class="panel-badge">JSON responses</span></div>
+            <div class="monitoring-grid">
+              <div class="diag-box"><h4>GET /health</h4><pre id="healthOutput">Waiting for response...</pre></div>
+              <div class="diag-box"><h4>GET /api/system/info</h4><pre id="infoOutput">Waiting for response...</pre></div>
+              <div class="diag-box"><h4>GET /api/operations/status</h4><pre id="statusOutput">Waiting for response...</pre></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span>CityTwin AI</span>
+        <span class="footer-sep">&bull;</span>
+        <span>Hackathon Prototype (Phase 7 — Multi-Agent AI)</span>
+        <span class="footer-sep">&bull;</span>
+        <span id="appVersion">Version: --</span>
+      </footer>
+    </div>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/traffic.js"></script>
+  <script src="/js/flood.js"></script>
+  <script src="/js/energy.js"></script>
+  <script src="/js/agents.js"></script>
+  <script src="/js/operations.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

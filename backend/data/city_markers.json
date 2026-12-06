@@ -1,0 +1,178 @@
+[
+  {
+    "marker_id": "trf-01",
+    "name": "Kathipara Interchange Observation Point (Demo)",
+    "zone_id": "guindy",
+    "zone_name": "Guindy",
+    "category": "traffic",
+    "latitude": 13.0074,
+    "longitude": 80.2059,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic traffic observation reference point at Guindy arterial junction."
+  },
+  {
+    "marker_id": "trf-02",
+    "name": "Usman Road Corridor Point (Demo)",
+    "zone_id": "t-nagar",
+    "zone_name": "T. Nagar",
+    "category": "traffic",
+    "latitude": 13.0401,
+    "longitude": 80.2337,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic traffic observation reference point along Usman Road."
+  },
+  {
+    "marker_id": "trf-03",
+    "name": "Anna Arch Roundtana Point (Demo)",
+    "zone_id": "anna-nagar",
+    "zone_name": "Anna Nagar",
+    "category": "traffic",
+    "latitude": 13.0846,
+    "longitude": 80.2179,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic traffic observation reference point near Anna Nagar Roundtana."
+  },
+  {
+    "marker_id": "trf-04",
+    "name": "Tambaram GST Road Point (Demo)",
+    "zone_id": "tambaram",
+    "zone_name": "Tambaram",
+    "category": "traffic",
+    "latitude": 12.9255,
+    "longitude": 80.1142,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic traffic observation reference point at Tambaram southern corridor."
+  },
+  {
+    "marker_id": "fld-01",
+    "name": "Velachery Basin Drainage Point (Demo)",
+    "zone_id": "velachery",
+    "zone_name": "Velachery",
+    "category": "flood",
+    "latitude": 12.9788,
+    "longitude": 80.2215,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic flood monitoring reference point for Velachery low-lying basin."
+  },
+  {
+    "marker_id": "fld-02",
+    "name": "Adyar Estuary Monitoring Point (Demo)",
+    "zone_id": "adyar",
+    "zone_name": "Adyar",
+    "category": "flood",
+    "latitude": 13.0124,
+    "longitude": 80.2618,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic flood monitoring reference point along the Adyar River mouth."
+  },
+  {
+    "marker_id": "fld-03",
+    "name": "Buckingham Canal Drain Point (Demo)",
+    "zone_id": "mylapore",
+    "zone_name": "Mylapore",
+    "category": "flood",
+    "latitude": 13.0335,
+    "longitude": 80.2738,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic flood monitoring reference point near Buckingham Canal."
+  },
+  {
+    "marker_id": "fld-04",
+    "name": "Pallikaranai Marsh Edge Point (Demo)",
+    "zone_id": "perungudi",
+    "zone_name": "Perungudi",
+    "category": "flood",
+    "latitude": 12.9592,
+    "longitude": 80.2395,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic flood monitoring reference point near Perungudi wetland edge."
+  },
+  {
+    "marker_id": "eng-01",
+    "name": "Guindy Industrial Grid Node (Demo)",
+    "zone_id": "guindy",
+    "zone_name": "Guindy",
+    "category": "energy",
+    "latitude": 13.0108,
+    "longitude": 80.2145,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic energy infrastructure reference point for Guindy industrial zone."
+  },
+  {
+    "marker_id": "eng-02",
+    "name": "T. Nagar Commercial Grid Node (Demo)",
+    "zone_id": "t-nagar",
+    "zone_name": "T. Nagar",
+    "category": "energy",
+    "latitude": 13.0448,
+    "longitude": 80.2395,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic energy infrastructure reference point for commercial load zone."
+  },
+  {
+    "marker_id": "eng-03",
+    "name": "Anna Nagar Distribution Node (Demo)",
+    "zone_id": "anna-nagar",
+    "zone_name": "Anna Nagar",
+    "category": "energy",
+    "latitude": 13.0891,
+    "longitude": 80.2054,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic energy infrastructure reference point for residential grid."
+  },
+  {
+    "marker_id": "eng-04",
+    "name": "Perungudi IT Corridor Grid Node (Demo)",
+    "zone_id": "perungudi",
+    "zone_name": "Perungudi",
+    "category": "energy",
+    "latitude": 12.9685,
+    "longitude": 80.2512,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "Synthetic energy infrastructure reference point for OMR IT corridor."
+  },
+  {
+    "marker_id": "gen-01",
+    "name": "Chennai Central Civic Reference (Demo)",
+    "zone_id": "city-center",
+    "zone_name": "Central Chennai",
+    "category": "general",
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "General city reference point marking the initial Chennai map center."
+  },
+  {
+    "marker_id": "gen-02",
+    "name": "Mylapore Heritage Precinct (Demo)",
+    "zone_id": "mylapore",
+    "zone_name": "Mylapore",
+    "category": "general",
+    "latitude": 13.0338,
+    "longitude": 80.2682,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "General city location reference in Mylapore."
+  },
+  {
+    "marker_id": "gen-03",
+    "name": "Adyar Institutional Campus Area (Demo)",
+    "zone_id": "adyar",
+    "zone_name": "Adyar",
+    "category": "general",
+    "latitude": 13.0045,
+    "longitude": 80.2510,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "General city location reference in Adyar."
+  },
+  {
+    "marker_id": "gen-04",
+    "name": "Tambaram Transit Hub (Demo)",
+    "zone_id": "tambaram",
+    "zone_name": "Tambaram",
+    "category": "general",
+    "latitude": 12.9249,
+    "longitude": 80.1000,
+    "data_status": "Demonstration Marker — Not a Live Sensor",
+    "description": "General city location reference at Tambaram suburban hub."
+  }
+]

@@ -1,0 +1,733 @@
+{
+  "weather_observations": [
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 27.4,
+      "humidity": 64,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.4,
+      "weather_code": 2,
+      "weather_condition": "Partly cloudy",
+      "observation_time": "2026-12-06T17:00",
+      "retrieved_at": "2026-12-06T11:32:05.198733+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 27.6,
+      "humidity": 63,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.5,
+      "weather_code": 2,
+      "weather_condition": "Partly cloudy",
+      "observation_time": "2026-12-06T16:45",
+      "retrieved_at": "2026-12-06T11:18:27.366571+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 27.8,
+      "humidity": 61,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.6,
+      "weather_code": 2,
+      "weather_condition": "Partly cloudy",
+      "observation_time": "2026-12-06T16:30",
+      "retrieved_at": "2026-12-06T11:04:29.981353+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 28.0,
+      "humidity": 61,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.6,
+      "weather_code": 2,
+      "weather_condition": "Partly cloudy",
+      "observation_time": "2026-12-06T16:15",
+      "retrieved_at": "2026-12-06T10:52:16.253071+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 28.1,
+      "humidity": 60,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.7,
+      "weather_code": 1,
+      "weather_condition": "Mainly clear",
+      "observation_time": "2026-12-06T16:00",
+      "retrieved_at": "2026-12-06T10:34:39.638230+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 28.3,
+      "humidity": 60,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.8,
+      "weather_code": 1,
+      "weather_condition": "Mainly clear",
+      "observation_time": "2026-12-06T15:45",
+      "retrieved_at": "2026-12-06T10:16:17.281929+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 28.4,
+      "humidity": 59,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 14.8,
+      "weather_code": 1,
+      "weather_condition": "Mainly clear",
+      "observation_time": "2026-12-06T15:30",
+      "retrieved_at": "2026-12-06T10:12:26.570472+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 26.5,
+      "humidity": 75,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 11.4,
+      "weather_code": 3,
+      "weather_condition": "Overcast",
+      "observation_time": "2026-12-05T19:00",
+      "retrieved_at": "2026-12-05T13:31:47.393118+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 27.0,
+      "humidity": 76,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 15.0,
+      "weather_code": 0,
+      "weather_condition": "Clear sky",
+      "observation_time": "2026-12-01T19:45",
+      "retrieved_at": "2026-12-01T14:15:29.551410+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 27.0,
+      "humidity": 76,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 15.5,
+      "weather_code": 0,
+      "weather_condition": "Clear sky",
+      "observation_time": "2026-12-01T19:30",
+      "retrieved_at": "2026-12-01T14:14:35.059993+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    },
+    {
+      "city": "Chennai",
+      "latitude": 13.110721,
+      "longitude": 80.2459,
+      "temperature": 27.0,
+      "humidity": 76,
+      "precipitation": 0.0,
+      "rainfall": 0.0,
+      "wind_speed": 15.8,
+      "weather_code": 0,
+      "weather_condition": "Clear sky",
+      "observation_time": "2026-12-01T19:15",
+      "retrieved_at": "2026-12-01T13:54:53.588878+00:00",
+      "source": "Open-Meteo API",
+      "units": {
+        "temperature": "\u00b0C",
+        "humidity": "%",
+        "precipitation": "mm",
+        "rainfall": "mm",
+        "wind_speed": "km/h"
+      }
+    }
+  ],
+  "geographic_features": [],
+  "collection_logs": [
+    {
+      "source_name": "OpenStreetMap / Overpass API",
+      "status": "UNAVAILABLE",
+      "records_collected": 0,
+      "error_message": "Geographic provider request failed (ReadTimeout).",
+      "collected_at": "2026-12-06T11:12:52.861338+00:00"
+    },
+    {
+      "source_name": "Open-Meteo API",
+      "status": "LIVE",
+      "records_collected": 1,
+      "error_message": null,
+      "collected_at": "2026-12-06T11:12:40.706795+00:00"
+    },
+    {
+      "source_name": "OpenStreetMap / Overpass API",
+      "status": "UNAVAILABLE",
+      "records_collected": 0,
+      "error_message": "Geographic provider request failed (ReadTimeout).",
+      "collected_at": "2026-12-06T11:10:59.107652+00:00"
+    },
+    {
+      "source_name": "OpenStreetMap / Overpass API",
+      "status": "UNAVAILABLE",
+      "records_collected": 0,
+      "error_message": "Geographic provider request failed (ReadTimeout).",
+      "collected_at": "2026-12-06T11:10:57.454774+00:00"
+    },
+    {
+      "source_name": "Open-Meteo API",
+      "status": "LIVE",
+      "records_collected": 1,
+      "error_message": null,
+      "collected_at": "2026-12-06T11:10:47.818805+00:00"
+    },
+    {
+      "source_name": "Open-Meteo API",
+      "status": "LIVE",
+      "records_collected": 1,
+      "error_message": null,
+      "collected_at": "2026-12-06T11:10:45.835325+00:00"
+    },
+    {
+      "source_name": "OpenStreetMap / Overpass API",
+      "status": "UNAVAILABLE",
+      "records_collected": 0,
+      "error_message": "502 Server Error: Bad Gateway for url: https://overpass-api.de/api/interpreter",
+      "collected_at": "2026-12-01T13:56:22.480813+00:00"
+    },
+    {
+      "source_name": "Open-Meteo API",
+      "status": "LIVE",
+      "records_collected": 1,
+      "error_message": null,
+      "collected_at": "2026-12-01T13:56:21.559536+00:00"
+    },
+    {
+      "source_name": "OpenStreetMap / Overpass API",
+      "status": "UNAVAILABLE",
+      "records_collected": 0,
+      "error_message": "HTTPSConnectionPool(host='overpass-api.de', port=443): Read timed out. (read timeout=10)",
+      "collected_at": "2026-12-01T13:55:05.505720+00:00"
+    },
+    {
+      "source_name": "Open-Meteo API",
+      "status": "LIVE",
+      "records_collected": 1,
+      "error_message": null,
+      "collected_at": "2026-12-01T13:54:54.654461+00:00"
+    }
+  ],
+  "demonstration_measurements": [
+    {
+      "zone_id": "t-nagar",
+      "category": "traffic",
+      "metric_name": "demo_congestion_index",
+      "metric_value": 0.0,
+      "unit": "placeholder",
+      "is_synthetic": true,
+      "created_at": "2026-12-01T13:52:54.805502+00:00"
+    },
+    {
+      "zone_id": "velachery",
+      "category": "flood",
+      "metric_name": "demo_drainage_reference",
+      "metric_value": 0.0,
+      "unit": "placeholder",
+      "is_synthetic": true,
+      "created_at": "2026-12-01T13:52:54.805530+00:00"
+    }
+  ],
+  "energy_scenarios": [
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": "t-nagar",
+      "zone_name": "T. Nagar",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 28400.0,
+        "renewable_contribution_pct": 14.01,
+        "estimated_emissions_kg": 21001.2
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 26554.0,
+        "estimated_energy_saved_kwh": 1846.0,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 7966.2,
+        "estimated_emissions_kg": 15985.51,
+        "change_in_estimated_emissions_kg": -5015.69
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": "t-nagar",
+      "zone_name": "T. Nagar",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 28400.0,
+        "renewable_contribution_pct": 14.01,
+        "estimated_emissions_kg": 21001.2
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 26554.0,
+        "estimated_energy_saved_kwh": 1846.0,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 7966.2,
+        "estimated_emissions_kg": 15985.51,
+        "change_in_estimated_emissions_kg": -5015.69
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": "t-nagar",
+      "zone_name": "T. Nagar",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 20.0,
+        "efficiency_improvement_pct": 0.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 28400.0,
+        "renewable_contribution_pct": 14.01,
+        "estimated_emissions_kg": 21001.2
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 31240.0,
+        "estimated_energy_saved_kwh": -2840.0,
+        "renewable_contribution_pct": 20.0,
+        "estimated_renewable_kwh": 6248.0,
+        "estimated_emissions_kg": 21493.12,
+        "change_in_estimated_emissions_kg": 491.92
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10,
+        "renewable_contribution_pct": 30,
+        "efficiency_improvement_pct": 15,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    },
+    {
+      "zone_id": null,
+      "zone_name": "All CityTwin Demo Zones",
+      "is_scenario_estimate": true,
+      "is_synthetic": true,
+      "assumptions": {
+        "demand_change_pct": 10.0,
+        "renewable_contribution_pct": 30.0,
+        "efficiency_improvement_pct": 15.0,
+        "emission_factor_kg_per_kwh": 0.86
+      },
+      "baseline_scenario": {
+        "name": "Current baseline",
+        "consumption_kwh": 175900.0,
+        "renewable_contribution_pct": 17.54,
+        "estimated_emissions_kg": 124734.4
+      },
+      "modified_scenario": {
+        "name": "Hypothetical energy scenario",
+        "estimated_consumption_kwh": 164466.5,
+        "estimated_energy_saved_kwh": 11433.5,
+        "renewable_contribution_pct": 30.0,
+        "estimated_renewable_kwh": 49339.95,
+        "estimated_emissions_kg": 99008.83,
+        "change_in_estimated_emissions_kg": -25725.57
+      },
+      "disclaimer": "Hypothetical calculations based on synthetic Phase 6 data. Not a future prediction or confirmed grid outcome."
+    }
+  ]
+}
